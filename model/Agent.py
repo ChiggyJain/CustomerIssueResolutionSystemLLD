@@ -20,6 +20,9 @@ class Agent:
     def getAgentHistoryDetails(self):
         return f"AgentID: {self.agent_id}, Name: {self.name}, Email: {self.email}, Expertise: {self.expertise}, AssignedIssueId: {self.assignedIssueId}"
     
+    def getAgentExpertise(self):
+        return self.expertise
+        
     def isAvailable(self):
         return self.assignedIssueId == None
 
