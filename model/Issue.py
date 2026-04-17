@@ -18,6 +18,12 @@ class Issue:
     def getIssueId(self):
         return self.issue_id
     
+    def getIssueEmail(self):
+        return self.email
+    
+    def getIssueStatus(self):
+        return self.status
+    
     def getIssueDetails(self):
         pass
 

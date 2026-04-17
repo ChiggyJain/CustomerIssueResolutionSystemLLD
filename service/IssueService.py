@@ -22,5 +22,10 @@ class IssueService:
     
 
     def getIssues(self, filter: dict):
+        field_map = {
+            "email": lambda i: i.getEmail(),
+            "status": lambda i: i.getIssueStatus()
+        }
         all_issue_class_obj = self.issue_repository_class_obj.getAll()
+
             
