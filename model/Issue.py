@@ -31,7 +31,7 @@ class Issue:
         return self.assignedAgentId
     
     def getIssueDetails(self):
-        pass
+        return f"IssueId: {self.issue_id}, TransactionID: {self.transaction_id}, IssueType: {self.issue_type}, IssueStatus: {self.status}, AgentId: {self.assignedAgentId}"
 
     
     def setAssignedAgentId(self, agent_id: str):
