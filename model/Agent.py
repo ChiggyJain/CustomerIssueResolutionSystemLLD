@@ -30,6 +30,9 @@ class Agent:
     def setAssignedIssueId(self, issue_id: None):
         self.assignedIssueId = issue_id
 
+    def addAgentIssueInWaitingDetails(self, issue_class_obj: Issue):
+        self.waitingList.append(issue_class_obj)
+
     def addAgentHistoryDetails(self, issue_class_obj: Issue):
         self.history.append(issue_class_obj)
 

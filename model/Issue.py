@@ -34,6 +34,9 @@ class Issue:
         pass
 
     
+    def setAssignedAgentId(self, agent_id: str):
+        self.assignedAgentId = agent_id
+
     def setIssueStatus(self, issue_status: IssueStatus):
         self.status = issue_status
     

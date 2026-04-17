@@ -21,9 +21,20 @@ class AssignmentService:
             print(f"IssueID: {issue_id} details not found")
         else:
             all_agent_class_obj = self.agent_repository_class_obj.getAll()
-            assigned = self.assignment_strategy_class_obj.assign(all_agent_class_obj, issue_class_obj)
-            if assigned!=None:
-                pass
+            available_agent_class_obj = self.assignment_strategy_class_obj.assign(all_agent_class_obj, issue_class_obj)
+            if available_agent_class_obj!=None:
+                available_agent_class_obj.setAssignedIssueId(issue_class_obj.getIssueId())
+                issue_class_obj.setAssignedAgentId(available_agent_class_obj.getAgentId())
+                print(f"IssueID: {issue_id}, assigned to AgentID: {available_agent_class_obj.getAgentId()}")
+            else:
+                for each_agent_class_obj in all_agent_class_obj:
+                    if issue_class_obj.getIssueType() in each_agent_class_obj.getAgentExpertise():
+                        each_agent_class_obj.addAgentIssueInWaitingDetails(issue_class_obj)
+                        issue_class_obj.setIssueStatus(IssueStatus.WAITING)
+                        print(f"IssueID: {issue_id}, added to waitlist of AgentID: {each_agent_class_obj.getAgentId()}")
+                        return
+                print(f"Issue not assigned to any agent for given issue-type {issue_class_obj.getIssueType()}")                
+
     
 
     
