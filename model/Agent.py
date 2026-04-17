@@ -11,6 +11,9 @@ class Agent:
         self.waitingList = []
         self.history = []
 
+    def getAgentId(self):
+        return self.agent_id
+    
     def isAvailable(self):
         return self.assignedIssueId == None
 
