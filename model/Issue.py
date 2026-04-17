@@ -21,10 +21,21 @@ class Issue:
     def getIssueEmail(self):
         return self.email
     
+    def getIssueType(self):
+        return self.issue_type
+    
     def getIssueStatus(self):
         return self.status
+    
+    def getAssignedAgentId(self):
+        return self.assignedAgentId
     
     def getIssueDetails(self):
         pass
 
     
+    def setIssueStatus(self, issue_status: IssueStatus):
+        self.status = issue_status
+    
+    def setIssueResolution(self, resolution):
+        self.resolution = resolution

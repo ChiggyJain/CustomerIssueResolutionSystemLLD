@@ -1,5 +1,6 @@
 
 from enums.IssueType import IssueType
+from model.Issue import Issue
 from typing import Set
 
 class Agent:
@@ -21,5 +22,12 @@ class Agent:
     
     def isAvailable(self):
         return self.assignedIssueId == None
+
+
+    def setAssignedIssueId(self, issue_id: None):
+        self.assignedIssueId = issue_id
+
+    def addAgentHistoryDetails(self, issue_class_obj: Issue):
+        self.history.append(issue_class_obj)
 
     
