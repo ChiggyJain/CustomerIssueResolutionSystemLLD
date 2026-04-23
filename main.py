@@ -23,7 +23,7 @@ def Demo():
     issue_class_obj2 = issue_service_class_obj.createIssue("TR2", IssueType.MUTUAL_FUND_RELATED, "Payment failed", "Payment failed", "User2@gmail.com")
     issue_class_obj3 = issue_service_class_obj.createIssue("TR3", IssueType.PAYMENT_RELATED, "Payment failed", "Payment failed", "User1@gmail.com")
 
-    agent_service_class_obj.addAgent("Agent1", "agent1@gmail.com", set([IssueType.PAYMENT_RELATED]))
+    agent_service_class_obj.addAgent("Agent1", "agent1@gmail.com", set([IssueType.PAYMENT_RELATED, IssueType.GOLD_RELATED]))
     agent_service_class_obj.addAgent("Agent2", "agent2@gmail.com", set([IssueType.MUTUAL_FUND_RELATED]))
 
     assignment_service_class_obj.assignIssue(issue_class_obj1.getIssueId())
