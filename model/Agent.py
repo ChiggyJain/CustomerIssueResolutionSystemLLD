@@ -1,11 +1,10 @@
 
 from enums.IssueType import IssueType
 from model.Issue import Issue
-from typing import Set
 
 class Agent:
 
-    def __init__(self, agent_id: str, name: str, email: str, issue_types: Set[IssueType]):
+    def __init__(self, agent_id: str, name: str, email: str, issue_types: set[IssueType]):
         self.agent_id = agent_id
         self.name = name
         self.email = email
