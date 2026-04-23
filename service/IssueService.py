@@ -23,7 +23,7 @@ class IssueService:
 
     def getIssues(self, filters: dict):
         field_map = {
-            "email": lambda i: i.getEmail(),
+            "email": lambda i: i.getIssueEmail(),
             "type": lambda i: i.getIssueType(),
             "status": lambda i: i.getIssueStatus()
         }
@@ -34,7 +34,7 @@ class IssueService:
                 filter_issue_class_obj_list.append(each_issue_class_obj)
         return filter_issue_class_obj_list
     
-    def updateIssue(self, issue_id: str, issue_status: IssueStatus, resolution: str)
+    def updateIssue(self, issue_id: str, issue_status: IssueStatus, resolution: str):
         issue_class_obj = self.issue_repository_class_obj.getById(issue_id)
         if issue_class_obj!=None:
             issue_class_obj.setIssueStatus(issue_status)

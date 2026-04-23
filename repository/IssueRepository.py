@@ -10,7 +10,7 @@ class IssueRepository:
     def getById(self, issue_id: str):
         return self.issues.get(issue_id, None)
 
-    def getAll(self, issue_id: str):
+    def getAll(self):
         return self.issues.values()
     
 

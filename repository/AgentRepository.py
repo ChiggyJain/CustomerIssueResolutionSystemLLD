@@ -10,7 +10,7 @@ class AgentRepository:
     def getById(self, agent_id: str):
         return self.agents.get(agent_id, None)
 
-    def getAll(self, agent_id: str):
+    def getAll(self):
         return self.agents.values()
     
 

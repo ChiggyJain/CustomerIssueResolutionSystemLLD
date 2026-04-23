@@ -14,7 +14,7 @@ def Demo():
     issue_repository_class_obj = IssueRepository()
 
     agent_service_class_obj = AgentService(agent_repository_class_obj)
-    issue_service_class_obj = IssueService(issue_repository_class_obj)
+    issue_service_class_obj = IssueService(issue_repository_class_obj, agent_repository_class_obj)
 
     assignment_strategy_class_obj = DefaultAssignmentStrategy()
     assignment_service_class_obj = AssignmentService(agent_repository_class_obj, issue_repository_class_obj, assignment_strategy_class_obj)
@@ -39,13 +39,13 @@ def Demo():
     issue_class_obj_list = issue_service_class_obj.getIssues({"type":IssueType.PAYMENT_RELATED})
     for each_issue_class_obj in issue_class_obj_list:
         print(each_issue_class_obj.getIssueDetails())
-    
+
+    # udpating issue status and resolution    
     issue_service_class_obj.updateIssue(issue_class_obj3.getIssueId(), IssueStatus.IN_PROGRESS, "Waiting for payment confirmation")
-    
     issue_service_class_obj.resolveIssue(issue_class_obj3.getIssueId(), "Payment failed. Amount will be refunded")
 
-        
-
+    print(f"\n======= Agent Work History ====")    
+    agent_service_class_obj.viewAgentsWorkHistory()
 
 
 Demo()
